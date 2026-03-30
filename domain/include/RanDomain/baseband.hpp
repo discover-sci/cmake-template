@@ -1,0 +1,8 @@
+//
+// Created by jperme on 3/28/26.
+//
+
+#ifndef RANPLANNER_BASEBAND_HPP
+#define RANPLANNER_BASEBAND_HPP
+
+#endif //RANPLANNER_BASEBAND_HPP
