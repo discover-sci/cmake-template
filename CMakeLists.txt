@@ -46,6 +46,9 @@ add_subdirectory(utils)
 add_subdirectory(app)
 #add_subdirectory(core)
 
+enable_testing()
+add_subdirectory(tests)
+
 add_custom_target(hello
         COMMAND ${CMAKE_COMMAND} -E echo "Hello from a custom target !"
         DEPENDS
@@ -54,6 +57,7 @@ add_custom_target(hello
         ${RAN_PROJECT_NAME}
         COMMENT "Testing a simple custom target"
 )
+
 
 
 

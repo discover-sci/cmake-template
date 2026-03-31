@@ -1,3 +1,5 @@
+find_package(fmt CONFIG REQUIRED)
+
 # Domain library
 add_library(${RANDOMAIN_NAME} STATIC
         src/domain/antenna.cpp
@@ -11,8 +13,8 @@ add_library(${RANDOMAIN_NAME} STATIC
 )
 
 target_link_libraries(${RANDOMAIN_NAME}
-        PRIVATE
-        ${LIBUTILS_NAME}
+        PRIVATE ${LIBUTILS_NAME}    # If your public headers include anything from Utils, then Utils must be PUBLIC, not PRIVATE.
+        PRIVATE fmt::fmt
 )
 
 
@@ -22,11 +24,6 @@ target_include_directories(${RANDOMAIN_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-# Private/internal headers to domain
-target_include_directories(${RANDOMAIN_NAME}
-        PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/src
-)
 
 # The target-level requirement simply reinforces the global setting in root CMakeLists.txt file: set(CMAKE_CXX_STANDARD 20)
 # Anything linking against RanDomain, will also have to support cxx_std_20 standard

@@ -4,6 +4,8 @@
 
 #include <iostream>
 #include <ostream>
+#include <fmt/core.h>
+
 
 /* if you wanted to include this same header in one of your public API headers, you would have to go PUBLIC here
  * in CMakeLists.txt under domain subdir. But here, it works, because PRIVATE include dirs apply when
@@ -17,6 +19,15 @@ target_link_libraries(${RANDOMAIN_NAME}
 #include "Math/math.hpp"
 
 namespace domain {
+
+    int testFunction(int a, int b) {
+        return a + b;
+    }
+
+
+
+
+
     void antennaFunction() {
 
 #ifdef IMAGELITE_WINDOWS
@@ -42,5 +53,7 @@ namespace domain {
 
         // header only function used
         calculate(1,2);
+        fmt::print("Antenna {} at ({}, {}) coordinates\n", "my antenna", 12, 13);
     }
+
 }

@@ -7,6 +7,7 @@
 
 namespace domain {
     void antennaFunction();
+    int testFunction(int a, int b);
 }
 
 
